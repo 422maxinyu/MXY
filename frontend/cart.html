@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+    姓名：马欣宇
+    学号：24001010422
+    页面：购物车 cart.html
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>购物车 · 小米商城</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div data-layout="header"></div>
+
+  <main class="container">
+    <section class="page-hero">
+      <nav class="breadcrumb"><a href="index.html">首页</a><span>/</span><span>购物车</span></nav>
+      <h1 class="page-title">我的购物车</h1>
+      <p class="page-desc">核对商品与数量后提交订单，未登录用户需先登录。</p>
+    </section>
+
+    <div class="cart-layout">
+      <section class="cart-panel">
+        <div class="cart-head">
+          <h2>商品清单</h2>
+          <span id="cartMeta">加载中…</span>
+        </div>
+        <div id="cartRows"></div>
+      </section>
+
+      <aside class="cart-summary">
+        <h3>订单摘要</h3>
+        <div class="sum-row"><span>已选商品</span><span id="sumCount">0 件</span></div>
+        <div class="sum-row"><span>商品金额</span><span id="sumPrice">¥0</span></div>
+        <div class="sum-row"><span>运费</span><span>包邮</span></div>
+        <div class="coupon-hint">已自动使用新人立减优惠券</div>
+        <div class="sum-row total"><span>应付总额</span><b id="sumTotal">¥0</b></div>
+        <button class="btn btn-primary btn-block" id="checkoutBtn" style="margin-top:14px">去结算</button>
+        <a class="btn btn-ghost btn-block" href="list.html" style="margin-top:10px">继续购物</a>
+      </aside>
+    </div>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

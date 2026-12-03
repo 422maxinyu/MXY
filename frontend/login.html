@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+    姓名：马欣宇
+    学号：24001010422
+    页面：登录页 login.html
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 小米商城</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div data-layout="header"></div>
+
+  <main class="container auth-wrap">
+    <div class="auth-card">
+      <aside class="auth-side">
+        <div>
+          <h2>欢迎回来<br>继续你的小米之旅</h2>
+          <p>登录后可同步购物车、查看订单，并进入后台管理系统。</p>
+        </div>
+        <ul>
+          <li>✓ 官方正品，全国联保</li>
+          <li>✓ 订单进度实时查看</li>
+          <li>✓ 会员专属优惠活动</li>
+        </ul>
+        <p style="font-size:12px;color:rgba(255,255,255,.6)">演示账号：admin / admin123（管理员）<br>maxinyu / 123456（普通用户）</p>
+      </aside>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <h3>账号登录</h3>
+        <p class="hint">还没有账号？<a href="register.html" style="color:#ff6900">立即注册</a></p>
+
+        <div class="field" data-field="username">
+          <label for="username">用户名</label>
+          <div class="control">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
+            <input type="text" id="username" name="username" placeholder="请输入用户名" autocomplete="username">
+          </div>
+          <div class="msg"></div>
+        </div>
+
+        <div class="field" data-field="password">
+          <label for="password">密码</label>
+          <div class="control">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input type="password" id="password" name="password" placeholder="请输入登录密码" autocomplete="current-password">
+            <button type="button" class="pw-toggle" id="pwToggle">显示</button>
+          </div>
+          <div class="msg"></div>
+        </div>
+
+        <div class="check-row">
+          <label><input type="checkbox" id="remember" checked> 记住我的用户名</label>
+          <a href="about.html">忘记密码？</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">登录</button>
+        <p class="auth-switch">登录即表示同意《用户协议》与《隐私政策》</p>
+      </form>
+    </div>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+    姓名：马欣宇
+    学号：24001010422
+    页面：首页 index.html
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小米商城 · 让每个人都能享受科技的乐趣</title>
+  <meta name="description" content="小米商城课程项目首页：手机、耳机、穿戴、家电全品类展示，AI 智能导购。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div data-layout="header"></div>
+
+  <main class="container">
+    <!-- 轮播主视觉 -->
+    <section class="hero" id="hero">
+      <div class="slides" id="slides">
+        <article class="slide slide-1 active">
+          <div class="slide-copy">
+            <span class="slide-tag">新品上市 · 徕卡影像</span>
+            <h1>Xiaomi 15<br>影像旗舰，全面进化</h1>
+            <p class="slide-desc">骁龙 8 至尊版 · 徕卡光学全焦段四摄 · 5400mAh 金沙江电池，1.5K 全等深微曲屏。</p>
+            <div class="slide-price">¥4499 起 <small>12GB + 256GB</small></div>
+            <div class="slide-actions">
+              <a class="btn btn-primary" href="detail.html?id=5">立即购买</a>
+              <a class="btn btn-ghost" href="list.html?category=1">了解更多</a>
+            </div>
+          </div>
+          <div class="slide-img"><img src="images/p_phone.jpg" alt="Xiaomi 15 手机"></div>
+        </article>
+
+        <article class="slide slide-2">
+          <div class="slide-copy">
+            <span class="slide-tag">健康随行 · 24 天续航</span>
+            <h1>小米手环 11<br>轻薄到忘记它的存在</h1>
+            <p class="slide-desc">1.72 英寸 AMOLED 大屏，150+ 运动模式，全天候心率血氧监测，5ATM 防水。</p>
+            <div class="slide-price">¥269 <small>标准版</small></div>
+            <div class="slide-actions">
+              <a class="btn btn-primary" href="detail.html?id=1">立即购买</a>
+              <a class="btn btn-ghost" href="list.html?category=3">穿戴专区</a>
+            </div>
+          </div>
+          <div class="slide-img"><img src="images/p_band.jpg" alt="小米手环 11"></div>
+        </article>
+
+        <article class="slide slide-3">
+          <div class="slide-copy">
+            <span class="slide-tag">Mini LED · 2200nits 峰值亮度</span>
+            <h1>小米电视 S Pro<br>把影院搬回家</h1>
+            <p class="slide-desc">65 英寸 4K 144Hz，1152 分区背光，杜比视界·全景声，澎湃 OS 智慧互联。</p>
+            <div class="slide-price">¥4999 <small>65 英寸</small></div>
+            <div class="slide-actions">
+              <a class="btn btn-primary" href="detail.html?id=7">立即购买</a>
+              <a class="btn btn-ghost" href="list.html?category=5">电视专区</a>
+            </div>
+          </div>
+          <div class="slide-img"><img src="images/p_tv.jpg" alt="小米电视 S Pro"></div>
+        </article>
+      </div>
+      <div class="hero-dots" id="heroDots"></div>
+      <div class="hero-arrows">
+        <button id="heroPrev" aria-label="上一张"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></button>
+        <button id="heroNext" aria-label="下一张"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- 分类快捷入口 -->
+    <section class="section reveal">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">品类精选</h2>
+          <p class="section-sub">从手机到智能家居，一站式选齐</p>
+        </div>
+        <a class="section-more" href="list.html">查看全部 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="category-rail" id="categoryRail"></div>
+    </section>
+
+    <!-- 推荐商品 -->
+    <section class="section">
+      <div class="section-head reveal">
+        <div>
+          <h2 class="section-title">为你推荐</h2>
+          <p class="section-sub" id="recommendSub">正在根据热度为你挑选…</p>
+        </div>
+        <a class="section-more" href="list.html?sort=sales">按销量排序 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="product-grid" id="recommendGrid"></div>
+    </section>
+
+    <!-- 服务保障 -->
+    <section class="section reveal">
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="v-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h4>官方正品</h4>
+          <p>全部商品由官方直营，支持全国联保与真伪查询。</p>
+        </div>
+        <div class="value-card">
+          <div class="v-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="6" width="12" height="10" rx="1.6"/><path d="M13.5 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div>
+          <h4>极速配送</h4>
+          <p>全国 200+ 仓配中心，核心城市次日达。</p>
+        </div>
+        <div class="value-card">
+          <div class="v-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 1 2.3 5.7"/><path d="M4 20v-6h6"/></svg></div>
+          <h4>7 天无理由</h4>
+          <p>收货后 7 天内不影响二次销售可退换。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 智能导购 -->
+    <section class="section reveal">
+      <div class="ai-panel">
+        <div class="ai-copy">
+          <span class="ai-badge">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3"/><path d="M12 18v3"/><rect x="5" y="6" width="14" height="12" rx="4"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/></svg>
+            大模型驱动的 AI 导购
+          </span>
+          <h2>不知道选哪款？<br>把需求告诉 AI</h2>
+          <p>AI 会结合商城在售商品的真实价格与卖点，帮你挑出最合适的 1~3 款。</p>
+          <div class="ai-tips">
+            <button type="button" data-q="预算 300 元以内，想要降噪好的耳机">300 元内降噪耳机</button>
+            <button type="button" data-q="想买一个运动戴的手环或手表">运动穿戴推荐</button>
+            <button type="button" data-q="家里想添置一台扫地机器人，预算 3000">扫地机器人推荐</button>
+          </div>
+        </div>
+        <div class="ai-chat">
+          <div class="ai-log" id="aiLog">
+            <div class="ai-msg bot">你好，我是小米商城 AI 导购。告诉我预算和用途，我来帮你挑选～</div>
+          </div>
+          <form class="ai-input" id="aiForm">
+            <input type="text" id="aiInput" placeholder="例如：预算 500，想要续航久的耳机" autocomplete="off">
+            <button type="submit" aria-label="发送">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 20 4l-8 16-2-6Z"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

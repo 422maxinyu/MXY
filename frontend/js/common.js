@@ -297,6 +297,14 @@
       });
     }, { threshold: 0.12 });
     items.forEach(function (el) { ob.observe(el); });
+    /* 兜底：个别环境（如截图工具）不触发 observer 时，当前视口内的元素直接显现 */
+    setTimeout(function () {
+      items.forEach(function (el) {
+        if (el.classList.contains("in")) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.1 && r.bottom > 0) el.classList.add("in");
+      });
+    }, 900);
   }
 
   /* 回到顶部 */

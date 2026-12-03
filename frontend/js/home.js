@@ -3,7 +3,7 @@
  * 轮播 / 分类渲染 / 推荐商品 / AI 导购
  */
 (function () {
-  const catIcons = { phone: "phone", earphone: "earbuds", wearable: "watch", pad: "pad", tv: "tv", appliance: "home", accessory: "powerbank" };
+  const catIcons = { phone: "phone", earbuds: "earbuds", earphone: "earbuds", watch: "watch", wearable: "watch", pad: "pad", tv: "tv", home: "home", appliance: "home", powerbank: "powerbank", accessory: "powerbank" };
 
   async function renderCategories() {
     const rail = document.getElementById("categoryRail");

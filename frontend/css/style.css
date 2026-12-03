@@ -202,17 +202,24 @@ ul { list-style: none; }
 .slide-price small { color: rgba(255, 255, 255, .6); font-size: 13px; font-weight: 400; margin-left: 6px; }
 .slide-actions { display: flex; gap: 12px; }
 .slide .btn-ghost { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .32); color: #fff; }
-.slide-img { display: grid; place-items: center; }
-.slide-img img {
+.slide-img {
+  display: grid; place-items: center;
+  justify-self: center;
   width: min(420px, 100%);
-  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, .45));
+  padding: 22px 26px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(255, 255, 255, .82));
+  box-shadow: 0 24px 56px rgba(0, 0, 0, .28);
+}
+.slide-img img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
   animation: floatY 6s ease-in-out infinite;
 }
 .slide-1 { background: radial-gradient(120% 120% at 75% 20%, #ff9d57 0%, #ff6900 45%, #b93f00 100%); }
 .slide-2 { background: radial-gradient(120% 120% at 20% 10%, #3d6bff 0%, #1a2f7a 50%, #0b1230 100%); }
 .slide-3 { background: radial-gradient(120% 120% at 80% 80%, #2b2f36 0%, #15171b 60%, #060709 100%); }
-.slide-2 img, .slide-3 img { filter: drop-shadow(0 26px 44px rgba(0, 0, 0, .6)); }
-
 @keyframes floatY {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-14px); }
@@ -680,13 +687,17 @@ ul { list-style: none; }
   .search-form { width: 190px; }
   .header-actions { gap: 4px; }
   .user-chip span { display: none; }
-  .hero { min-height: 520px; }
-  .slide { grid-template-columns: 1fr; padding: 30px; align-content: center; gap: 8px; }
-  .slide-img { order: -1; }
-  .slide-img img { width: min(280px, 90%); }
-  .slide-desc { max-width: none; }
-  .hero-dots { left: 30px; bottom: 22px; }
-  .hero-arrows { right: 18px; bottom: 16px; }
+  .hero { min-height: 640px; }
+  .slide {
+    grid-template-columns: 1fr; padding: 26px 22px; align-content: center; gap: 10px;
+  }
+  .slide-img { order: -1; width: min(300px, 92%); padding: 14px; border-radius: 20px; }
+  .slide-img img { width: 100%; max-height: 200px; }
+  .slide h1 { font-size: 27px; margin: 10px 0 8px; }
+  .slide-desc { max-width: none; font-size: 13.5px; }
+  .slide-price { margin: 14px 0 18px; font-size: 19px; }
+  .hero-dots { left: 26px; bottom: 18px; }
+  .hero-arrows { right: 16px; bottom: 12px; }
   .ai-panel { grid-template-columns: 1fr; }
   .ai-chat { border-left: none; border-top: 1px solid rgba(255, 255, 255, .08); }
   .detail-layout { grid-template-columns: 1fr; }

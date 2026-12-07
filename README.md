@@ -108,9 +108,24 @@ window.APP_CONFIG = {
 
 ## 5. AI 功能（大模型业务应用）
 
+### 5.0 密钥放在哪（重要）
+
+页面按顺序加载 `js/config.js` → `js/config.secret.js`。前者提交到仓库、只留空字段；后者**已在 `.gitignore` 中忽略**，用来放真实密钥，不会被上传 GitHub。
+
+```js
+// frontend/js/config.secret.js（本地私有，不提交）
+window.APP_CONFIG.ai = Object.assign({}, window.APP_CONFIG.ai, {
+  endpoint: "https://api.siliconflow.cn/v1/chat/completions",
+  apiKey: "sk-你自己的key",
+  model: "Qwen/Qwen2.5-7B-Instruct"
+});
+```
+
+没有这个文件也照样能跑，AI 功能自动降级为本地规则/模板。
+
 ### 5.1 AI 智能导购（前台）
 
-在 `js/config.js` 的 `ai` 中填入任意 OpenAI 兼容接口：
+在 `js/config.js` 的 `ai` 中填入任意 OpenAI 兼容接口（或按 5.0 放在私密文件里）：
 
 ```js
 ai: {
@@ -132,6 +147,8 @@ ai: {
 - 自动回填到弹窗的「副标题」「商品描述」输入框，可直接改后保存；
 - 未配置 key 或请求失败时，用本地模板引擎按规格/价格生成，保证演示不断；
 - 两次调用（导购、文案）都会写入 `xm_ai_logs`，后台 AI 调用日志可看到 `source` 区分 `llm:模型名` 与本地降级。
+
+> 本项目实测记录：接入 `Qwen/Qwen2.5-7B-Instruct` 后，导购调用耗时约 4.9s、文案生成约 1.7s，日志中 `source` 为 `llm:Qwen/Qwen2.5-7B-Instruct`，可在 `docs/screenshots/admin-ai-logs.png` 看到真实记录。
 
 ---
 

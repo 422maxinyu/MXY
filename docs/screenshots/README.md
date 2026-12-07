@@ -23,5 +23,6 @@
 
 环境说明：截图时 `Api.mode = "local"`（未填 Supabase 配置），数据来自内置演示数据；
 填好 `frontend/js/config.js` 的 Supabase URL 与 anon key 后，同一套页面直接渲染真实数据库，无需改代码。
-AI 截图中的“模型：本地模板引擎 / 本地规则引擎”是未配置模型 key 时的降级结果，
-配置 `ai.endpoint` 与 `ai.apiKey` 后会显示真实模型名并记录真实耗时。
+AI 两张截图（`admin-ai-copy.png`、`admin-ai-logs.png`）是**真实大模型调用结果**：
+模型为 `Qwen/Qwen2.5-7B-Instruct`（OpenAI 兼容接口），日志中记录真实耗时（1.7s / 4.9s）与 `source=llm:...`。
+在未配置模型密钥的机器上，同一功能会自动降级为本地规则/模板，界面一致、日志标记为本地来源。

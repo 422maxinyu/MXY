@@ -297,14 +297,19 @@
       });
     }, { threshold: 0.12 });
     items.forEach(function (el) { ob.observe(el); });
-    /* 兜底：个别环境（如截图工具）不触发 observer 时，当前视口内的元素直接显现 */
-    setTimeout(function () {
+    /* 兜底：个别环境（截图工具、无头浏览器）observer 不触发时，按视口位置兜底显现 */
+    function sweep() {
       items.forEach(function (el) {
         if (el.classList.contains("in")) return;
         const r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight * 1.1 && r.bottom > 0) el.classList.add("in");
+        if (r.top < window.innerHeight * 1.05 && r.bottom > -40) el.classList.add("in");
       });
-    }, 900);
+    }
+    setTimeout(sweep, 700);
+    window.addEventListener("scroll", function () {
+      if (window.__revealSweep) return;
+      window.__revealSweep = setTimeout(function () { window.__revealSweep = null; sweep(); }, 120);
+    }, { passive: true });
   }
 
   /* 回到顶部 */

@@ -52,6 +52,7 @@ xiaomi-mall/
 ## 5. 数据与安全约定
 
 - Supabase 地址与 anon key 仅填写在 `js/config.js`，不提交其他密钥；生产环境应改用 service key 的服务端接口并收紧 RLS。
+- 模型密钥一律放在 `js/config.secret.js`（已在 `.gitignore` 忽略，每个页面在 `config.js` 之后加载），禁止写进 `config.js` 提交。
 - 课程演示阶段为便于前端直接增删改查，RLS 采用宽松策略，README 中已注明风险。
 - 密码以明文存储仅用于课堂演示，真实项目必须使用 Supabase Auth 或加盐哈希。
 

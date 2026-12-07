@@ -15,3 +15,6 @@ desktop.ini
 # 密钥（如需本地保留 Supabase 私钥，请放此文件并已被忽略）
 .env
 .env.local
+
+# 截图与自测脚本（本地临时工具，不交付）
+.shots/

@@ -94,7 +94,7 @@
       categories: ["分类管理", "维护商品分类，影响前台筛选与分类导航。"],
       orders: ["订单管理", "查看订单、修改发货状态与删除异常订单。"],
       users: ["用户管理", "维护商城账号与角色权限。"],
-      ai: ["AI 调用日志", "AI 导购每次调用大模型的记录。"]
+      ai: ["AI 调用日志", "AI 导购与 AI 商品文案每次调用大模型的记录。"]
     };
     nav.querySelectorAll("button").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -325,8 +325,39 @@
       loadProducts();
     });
 
-    document.getElementById("productForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
+    const aiBtn = document.getElementById("aiCopyBtn");
+    if (aiBtn) {
+      aiBtn.addEventListener("click", async function () {
+        const name = document.getElementById("pfName").value.trim();
+        if (!name) { toastInline("请先填写商品名称"); return; }
+        const catSel = document.getElementById("pfCategory");
+        const oldText = aiBtn.textContent;
+        aiBtn.disabled = true;
+        aiBtn.textContent = "生成中…";
+        try {
+          const res = await Api.aiCopy({
+            name: name,
+            category: catSel.options[catSel.selectedIndex] ? catSel.options[catSel.selectedIndex].text : "",
+            price: document.getElementById("pfPrice").value,
+            oldPrice: document.getElementById("pfOldPrice").value,
+            stock: document.getElementById("pfStock").value,
+            sales: document.getElementById("pfSales").value,
+            tags: document.getElementById("pfTags").value.trim(),
+            specs: document.getElementById("pfSpecs").value.trim()
+          });
+          document.getElementById("pfSubtitle").value = res.subtitle;
+          document.getElementById("pfDescription").value = res.description;
+          toastInline(res.source.indexOf("llm") === 0 ? "已由大模型生成文案，可在 AI 调用日志中查看" : "已用本地模板生成文案，可在 AI 调用日志中查看");
+        } catch (err) {
+          toastInline("生成失败：" + err.message);
+        } finally {
+          aiBtn.disabled = false;
+          aiBtn.textContent = oldText;
+        }
+      });
+    }
+
+    document.getElementById("productForm").addEventListener("submit", async function (e) {      e.preventDefault();
       const msg = document.getElementById("productMsg");
       const id = document.getElementById("pfId").value;
       const data = {
@@ -613,7 +644,7 @@
     const logs = Api.getAiLogs();
     if (!logs.length) {
       box.innerHTML = '<div class="cart-empty" style="padding:50px 0;color:#737a82">' +
-        '暂无调用记录。去前台首页的「AI 智能导购」提问一次，这里就会记录提示词、模型与耗时。</div>';
+        '暂无调用记录。去前台首页的「AI 智能导购」提问一次，或在商品管理里点「AI 生成卖点文案」，这里就会记录模型、提示词与耗时。</div>';
       return;
     }
     box.innerHTML = logs.map(function (l) {
@@ -647,7 +678,7 @@
     if (!box) {
       box = document.createElement("div");
       box.id = "adminToast";
-      box.style.cssText = "position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:rgba(20,22,26,.94);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:999;opacity:0;transition:opacity .25s";
+      box.style.cssText = "position:fixed;left:50%;top:24px;transform:translateX(-50%);background:rgba(20,22,26,.94);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:999;opacity:0;transition:opacity .25s";
       document.body.appendChild(box);
     }
     box.textContent = text;

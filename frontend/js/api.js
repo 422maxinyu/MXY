@@ -499,11 +499,76 @@
       model: conf.apiKey ? conf.model : "本地规则引擎",
       prompt: question,
       answer: answer,
-      latency: Math.round(performance.now() - started) + "ms",
+      latency: Math.max(1, Math.round(performance.now() - started)) + "ms",
       source: source,
       ok: ok
     });
     return { answer: answer, source: source };
+  }
+
+  /* 商品文案生成：优先调用大模型，未配置时用本地模板，每次都记录调用信息 */
+  function localCopy(info) {
+    const specs = String(info.specs || "").split("|").filter(Boolean).slice(0, 3)
+      .map(function (s) { const kv = s.split(":"); return kv[1] ? kv[1] + " " + kv[0] : s; });
+    const points = specs.length ? specs.join(" · ") : (info.category || "数码") + "优选";
+    const subtitle = points + "｜到手价 ¥" + info.price;
+    const description = (info.name || "该商品") + " 主打" + points + "，" +
+      (info.tags ? "定位「" + info.tags + "」，" : "") +
+      "现价 ¥" + info.price + (info.oldPrice ? "（原价 ¥" + info.oldPrice + "）" : "") +
+      "，库存 " + (info.stock || 0) + " 件、累计销量 " + (info.sales || 0) + " 件。" +
+      "适合注重日常使用体验、追求性价比的用户，支持官方正品、全国联保与 7 天无理由退货。";
+    return { subtitle: subtitle, description: description };
+  }
+
+  async function aiCopy(info) {
+    const started = performance.now();
+    const conf = (cfg.ai || {});
+    let subtitle = "";
+    let description = "";
+    let source = "local-template";
+    let ok = true;
+
+    if (conf.apiKey && conf.endpoint) {
+      try {
+        const messages = [
+          { role: "system", content: "你是小米商城的商品文案编辑。输出两行：第一行以“副标题：”开头，不超过 22 个汉字、含 2-3 个核心卖点；第二行以“描述：”开头，80-120 字，突出卖点、价格与适用人群，不要夸大。" },
+          { role: "user", content: "商品信息：" + JSON.stringify(info) }
+        ];
+        const res = await fetch(conf.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + conf.apiKey },
+          body: JSON.stringify({ model: conf.model, messages: messages, temperature: 0.7 })
+        });
+        const data = await res.json();
+        const text = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : "";
+        if (!text) throw new Error("模型未返回内容");
+        const lines = text.split("\n").filter(function (l) { return l.trim(); });
+        subtitle = (lines.find(function (l) { return /副标题/.test(l); }) || "").replace(/^.*副标题[:：]\s*/,"").trim();
+        description = (lines.find(function (l) { return /描述/.test(l); }) || "").replace(/^.*描述[:：]\s*/,"").trim();
+        if (!subtitle || !description) throw new Error("文案格式解析失败");
+        source = "llm:" + conf.model;
+      } catch (e) {
+        ok = false;
+        const fb = localCopy(info);
+        subtitle = fb.subtitle; description = fb.description;
+        source = "local-template(error)";
+      }
+    } else {
+      const fb = localCopy(info);
+      subtitle = fb.subtitle; description = fb.description;
+    }
+
+    addAiLog({
+      time: new Date().toISOString().slice(0, 19).replace("T", " "),
+      model: conf.apiKey ? conf.model : "本地模板引擎",
+      prompt: "为商品生成卖点文案：" + (info.name || ""),
+      answer: "副标题：" + subtitle + "\n描述：" + description,
+      latency: Math.max(1, Math.round(performance.now() - started)) + "ms",
+      source: source,
+      ok: ok,
+      type: "商品文案"
+    });
+    return { subtitle: subtitle, description: description, source: source };
   }
 
   window.Api = {
@@ -536,6 +601,7 @@
     deleteCategory: deleteCategory,
     getStats: getStats,
     aiRecommend: aiRecommend,
+    aiCopy: aiCopy,
     getAiLogs: getAiLogs
   };
 })();

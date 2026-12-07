@@ -198,7 +198,7 @@
       <section class="view" data-view="ai">
         <div class="panel">
           <div class="table-toolbar">
-            <div class="left"><span style="font-size:12.5px;color:#737a82">记录每次大模型调用的提示词、模型、耗时与结果，最多保留 50 条</span></div>
+            <div class="left"><span style="font-size:12.5px;color:#737a82">记录「AI 导购」与「AI 商品文案」每次调用的模型、提示词、耗时与结果，最多保留 50 条</span></div>
             <button class="btn btn-ghost" id="refreshAiLogs">刷新</button>
           </div>
           <div id="aiLogList"></div>
@@ -229,6 +229,7 @@
         </div>
         <div class="modal-msg" id="productMsg"></div>
         <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="aiCopyBtn" style="margin-right:auto">AI 生成卖点文案</button>
           <button type="button" class="btn btn-ghost" data-close="productModal">取消</button>
           <button type="submit" class="btn btn-primary" id="productSaveBtn">保存</button>
         </div>

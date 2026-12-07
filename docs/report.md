@@ -53,7 +53,9 @@
 
 ## 附：运行效果截图
 
-截图存放在 `docs/screenshots/`，共 16 张，均为 Chrome 实际渲染：
+截图存放在 `docs/screenshots/`，共 17 张，均为 Chrome 实际渲染：
 
-- 前台：`index.png` 首页｜`list.png` 列表面｜`detail.png` 详情｜`search.png` 搜索｜`login.png` 登录｜`register.png` 注册｜`profile.png` 个人中心（含 5 笔订单）｜`cart.png` 空购物车｜`cart-filled.png` 购物车已加购｜`about.png` 品牌介绍
+- 前台：`index.png` 首页｜`index-ai.png` 首页 AI 导购真实问答｜`list.png` 列表｜`detail.png` 详情｜`search.png` 搜索｜`login.png` 登录｜`register.png` 注册｜`profile.png` 个人中心（含 5 笔订单）｜`cart.png` 空购物车｜`cart-filled.png` 购物车已加购｜`about.png` 品牌介绍
 - 后台：`admin.png` 未登录拦截｜`admin-dashboard.png` 仪表盘｜`admin-products.png` 商品管理｜`admin-orders.png` 订单管理｜`admin-ai-copy.png` AI 文案生成｜`admin-ai-logs.png` AI 调用日志
+
+其中 AI 两项为真实大模型调用（Qwen2.5-7B，日志记录耗时 2.7s / 1.7s）。

@@ -5,6 +5,7 @@
 | 文件 | 对应页面 | 截图内容 |
 | --- | --- | --- |
 | `index.png` | index.html | 首页整页：页头、轮播、品类精选、为你推荐 10 款商品、服务保障、AI 智能导购 |
+| `index-ai.png` | index.html | 首页 AI 导购真实问答结果（提问 + 模型回复 + 推荐商品） |
 | `list.png` | list.html?category=2 | 耳机分类列表：左侧分类筛选、排序栏、商品卡片 |
 | `detail.png` | detail.html?id=5 | Xiaomi 15 详情：图集、价格评分、颜色与数量选择、加购/立即购买、参数标签页、同类推荐 |
 | `search.png` | search.html?kw=耳机 | 关键词搜索结果（关键词同时匹配分类名，命中该分类全部商品） |
@@ -23,6 +24,6 @@
 
 环境说明：截图时 `Api.mode = "local"`（未填 Supabase 配置），数据来自内置演示数据；
 填好 `frontend/js/config.js` 的 Supabase URL 与 anon key 后，同一套页面直接渲染真实数据库，无需改代码。
-AI 两张截图（`admin-ai-copy.png`、`admin-ai-logs.png`）是**真实大模型调用结果**：
+AI 三张截图（`index-ai.png`、`admin-ai-copy.png`、`admin-ai-logs.png`）是**真实大模型调用结果**：
 模型为 `Qwen/Qwen2.5-7B-Instruct`（OpenAI 兼容接口），日志中记录真实耗时（1.7s / 4.9s）与 `source=llm:...`。
 在未配置模型密钥的机器上，同一功能会自动降级为本地规则/模板，界面一致、日志标记为本地来源。

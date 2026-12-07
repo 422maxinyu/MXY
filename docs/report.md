@@ -31,7 +31,6 @@
 2. **统一组件**：`common.js` 注入页头页脚、SVG 图标集、Toast、搜索联想、加购飞行动画、滚动显现、返回顶部，所有页面复用同一套导航，风格一致。
 3. **后台实现**：独立 `admin/` 目录，ECharts 三图由接口数据驱动，表格 CRUD 走同一套 `Api`，权限在进入页面时校验 session.role。
 4. **AI 接入**：预留 OpenAI 兼容接口配置。导购把在售商品清单作为上下文，限制模型只推荐清单内商品；文案生成把商品字段作为提示词，输出“副标题 + 描述”两行并回填表单。未配置 key 时降级到本地规则/模板，调用记录写入 `xm_ai_logs`，后台可查。
-
 ## 四、关键实现片段
 
 - 商品网格：`grid-template-columns: repeat(4, 1fr)`，卡片内部图片区固定比例 + `object-fit: contain`，避免不同尺寸商品图撑破网格。
@@ -54,8 +53,7 @@
 
 ## 附：运行效果截图
 
-截图存放在 `docs/screenshots/`，均为 Chrome 实际渲染：
+截图存放在 `docs/screenshots/`，共 16 张，均为 Chrome 实际渲染：
 
-- `index.png` 首页｜`list.png` 列表｜`detail.png` 详情｜`search.png` 搜索
-- `login.png` 登录｜`register.png` 注册｜`profile.png` 个人中心｜`cart-filled.png` 购物车
-- `admin.png` 未登录拦截｜`admin-dashboard.png` 仪表盘｜`admin-products.png` 商品管理｜`admin-orders.png` 订单管理
+- 前台：`index.png` 首页｜`list.png` 列表面｜`detail.png` 详情｜`search.png` 搜索｜`login.png` 登录｜`register.png` 注册｜`profile.png` 个人中心（含 5 笔订单）｜`cart.png` 空购物车｜`cart-filled.png` 购物车已加购｜`about.png` 品牌介绍
+- 后台：`admin.png` 未登录拦截｜`admin-dashboard.png` 仪表盘｜`admin-products.png` 商品管理｜`admin-orders.png` 订单管理｜`admin-ai-copy.png` AI 文案生成｜`admin-ai-logs.png` AI 调用日志

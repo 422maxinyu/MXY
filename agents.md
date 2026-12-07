@@ -13,7 +13,7 @@
 ## 2. 目录约定
 
 ```
-new-chat/
+xiaomi-mall/
 ├─ frontend/            前台 + 后台（纯静态，可直接部署）
 │  ├─ index.html        首页
 │  ├─ list.html         栏目列表页
@@ -29,7 +29,8 @@ new-chat/
 │  ├─ js/               接口层与页面逻辑
 │  ├─ images/           所有商品图片（英文命名，本地存放）
 │  └─ fonts/            预留本地字体/图标目录
-├─ docs/                数据库 SQL、接口文档、提示词记录
+├─ docs/                数据库 SQL、接口文档、提示词记录、报告正文、验收截图
+├─ 启动项目.bat          双击启动本地静态服务器并打开首页
 ├─ agents.md            本文件
 └─ README.md            项目说明与运行步骤
 ```

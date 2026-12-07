@@ -259,7 +259,9 @@ DELETE /rest/v1/users?id=eq.5
 
 ---
 
-## 15. AI 导购（大模型业务接口）
+## 15. AI 业务接口（大模型）
+
+### 15.1 AI 智能导购
 
 **前端方法**：`Api.aiRecommend(question)`
 
@@ -269,6 +271,23 @@ DELETE /rest/v1/users?id=eq.5
 
 ```json
 { "answer": "根据你的需求，我推荐这几款：…", "source": "llm:gpt-4o-mini" }
+```
+
+### 15.2 AI 商品文案生成
+
+**前端方法**：`Api.aiCopy({ name, category, price, oldPrice, stock, sales, tags, specs })`
+
+- 后台「商品管理 → 新增/编辑」弹窗的“AI 生成卖点文案”按钮调用。
+- 提示词要求模型输出两行：`副标题：`（≤22 字，2-3 个卖点）与 `描述：`（80-120 字，含卖点、价格、适用人群）；返回后自动回填表单。
+- 未配置 key 或格式解析失败：回退到本地模板引擎（按规格、价格、库存拼接），`source` 标记为 `local-template`。
+- 同样写入 `xm_ai_logs`，`type` 字段为 `商品文案`，可与导购记录区分。
+
+```json
+{
+  "subtitle": "40dB 降噪 · 70小时 续航 · 40mm 单元｜到手价 ¥349",
+  "description": "REDMI 头戴降噪耳机 主打40dB 降噪 · 70小时 续航 · 40mm 单元，定位「热销」…",
+  "source": "llm:gpt-4o-mini"
+}
 ```
 
 ---

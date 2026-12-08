@@ -34,7 +34,7 @@ xiaomi-mall/
 │  │  ├─ index.html
 │  │  ├─ admin.css
 │  │  └─ admin.js
-│  ├─ css/style.css          # 全站样式
+│  ├─ css/maxinyu.css       # 全站样式（本人姓名全拼）
 │  ├─ js/
 │  │  ├─ config.js           # Supabase / AI 配置
 │  │  ├─ seed.js             # 内置演示数据
@@ -42,25 +42,36 @@ xiaomi-mall/
 │  │  ├─ common.js           # 页头页脚 / 图标 / Toast / 搜索联想 / 加购动画
 │  │  ├─ home.js list.js detail.js search.js auth.js profile.js cart.js
 │  │  └─ echarts.min.js      # 本地 ECharts（非 CDN）
-│  ├─ images/                # 本地商品图（英文命名）
+│  ├─ images/                # 19 张本地商品图（英文命名）
 │  └─ fonts/                 # 预留本地字体/图标目录
 ├─ docs/
-│  ├─ database.sql           # 建表 + 种子数据 + RLS（可直接在 Supabase 执行）
-│  ├─ interface.md           # 接口文档（参数、请求、响应示例）
-│  ├─ prompt-log.md          # 提示词记录（16 条）
+│  ├─ 24001010422-马欣宇.sql        # 建表 + 每表 20 条数据 + RLS（可直接在 Supabase 执行）
+│  ├─ 24001010422-马欣宇-interface.md  # 接口文档（参数、请求、响应示例）
+│  ├─ 24001010422-马欣宇-prompt.md     # 提示词记录
+│  ├─ 24001010422-马欣宇-database.md   # 数据库文档（结构说明，可据此重建）
+│  ├─ 24001010422-马欣宇-三级项目报告.docx / .pdf  # 项目报告
 │  ├─ report.md              # 三级项目报告正文草稿
-│  └─ screenshots/           # 各页面真实渲染截图（13 张）
-├─ 启动项目.bat              # 双击启动本地服务器并打开首页
-├─ agents.md                 # 项目开发约定
+│  └─ screenshots/           # 各页面真实渲染截图
+├─ maaxinyu_prompt.md        # AI 开发指令记录（时间 | 提示词全文 | 大模型）
+├─ ma_database.md            # 数据库变更记录（建表 / 改表 / 插入 SQL）
+├─ start.bat                 # 双击启动本地服务器并打开首页
+├─ agents.md                 # 项目开发约定（AGENTS.md）
 ├─ README.md
 └─ .gitignore
 ```
+
+### 命名与数据约定
+
+- CSS 类名、JS 函数名、全局对象名、Supabase 表名统一以 `MA_` 开头，例如 `.MA_product-card`、`MA_Api`、`MA_products`
+- 每个源文件头部标注「姓名 | 学号 | 时间 | 大模型」
+- 数据库四张表（`MA_categories` / `MA_products` / `MA_users` / `MA_orders`）各 20 条模拟数据
+- 接口层统一 `console.log` 输出返回数据、`console.error` 输出错误，便于调试
 
 ---
 
 ## 3. 本地运行
 
-方式零（最省事）：双击项目根目录的 **`启动项目.bat`**，脚本会自动在 `frontend` 起静态服务器（8000 端口）并打开首页。
+方式零（最省事）：双击项目根目录的 **`start.bat`**，脚本会自动在 `frontend` 起静态服务器（8000 端口）并打开首页。
 
 方式一（推荐，能完整使用接口）：
 
@@ -89,7 +100,7 @@ python -m http.server 8000
 ## 4. 接入 Supabase（真实后端）
 
 1. 打开 [supabase.com](https://supabase.com) 新建项目，进入 **Project Settings → API**，复制 `Project URL` 与 `anon public` key。
-2. 进入 **SQL Editor**，把 `docs/database.sql` 全文粘贴执行（会建 4 张表并写入演示数据）。
+2. 进入 **SQL Editor**，把 `docs/24001010422-马欣宇.sql` 全文粘贴执行（会建 4 张表并写入演示数据）。
 3. 修改 `frontend/js/config.js`：
 
 ```js
@@ -169,7 +180,7 @@ ai: {
 | 仪表盘真实数据 | ECharts 三项图表全部由 `Api.getStats()` 实时聚合 |
 | 大模型接入 | AI 智能导购 + 后台 AI 商品文案生成，两种业务均记录调用信息 |
 | 资源本地化 | 图片、ECharts、SVG 图标全部本地，无 CDN、无框架 |
-| 文档 | `agents.md`、`README.md`、`docs/interface.md`、`docs/database.sql`、`docs/prompt-log.md` |
+| 文档 | `agents.md`、`README.md`、`docs/24001010422-马欣宇-interface.md`、`docs/24001010422-马欣宇.sql`、`docs/24001010422-马欣宇-prompt.md` |
 
 ---
 

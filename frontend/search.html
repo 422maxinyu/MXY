@@ -1,47 +1,47 @@
 <!DOCTYPE html>
 <!--
-    姓名：马欣宇
-    学号：24001010422
-    页面：搜索结果页 search.html
+    姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Doubao
+    页面：搜索结果页：关键词检索、历史记录
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>搜索 · 小米商城</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff6900'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial,sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/maxinyu.css">
 </head>
 <body>
   <div data-layout="header"></div>
 
-  <main class="container">
-    <section class="page-hero">
-      <nav class="breadcrumb"><a href="index.html">首页</a><span>/</span><span>搜索</span></nav>
-      <h1 class="page-title" id="searchTitle">搜索商品</h1>
-      <p class="page-desc" id="searchDesc">输入关键词，找到你想要的小米产品。</p>
+  <main class="MA_container">
+    <section class="MA_page-hero">
+      <nav class="MA_breadcrumb"><a href="index.html">首页</a><span>/</span><span>搜索</span></nav>
+      <h1 class="MA_page-title" id="searchTitle">搜索商品</h1>
+      <p class="MA_page-desc" id="searchDesc">输入关键词，找到你想要的小米产品。</p>
     </section>
 
-    <div class="panel" style="margin-top:20px" id="historyPanel">
-      <div class="panel-head">
+    <div class="MA_panel" style="margin-top:20px" id="historyPanel">
+      <div class="MA_panel-head">
         <h3>搜索历史</h3>
-        <button class="btn btn-ghost btn-sm" id="clearHistory">清空历史</button>
+        <button class="MA_btn MA_btn-ghost MA_btn-sm" id="clearHistory">清空历史</button>
       </div>
-      <div class="swatches" id="historyChips"></div>
-      <div class="option-label" style="margin-top:22px">热门搜索</div>
-      <div class="swatches" id="hotChips"></div>
+      <div class="MA_swatches" id="historyChips"></div>
+      <div class="MA_option-label" style="margin-top:22px">热门搜索</div>
+      <div class="MA_swatches" id="hotChips"></div>
     </div>
 
-    <div class="toolbar" style="margin-top:18px" id="resultToolbar" hidden>
-      <div class="toolbar-info" id="resultInfo"></div>
-      <div class="sort-tabs" id="searchSortTabs">
-        <button data-sort="recommend" class="on">综合</button>
+    <div class="MA_toolbar" style="margin-top:18px" id="resultToolbar" hidden>
+      <div class="MA_toolbar-info" id="resultInfo"></div>
+      <div class="MA_sort-tabs" id="searchSortTabs">
+        <button data-sort="recommend" class="MA_on">综合</button>
         <button data-sort="sales">销量</button>
         <button data-sort="price-asc">价格 ↑</button>
         <button data-sort="price-desc">价格 ↓</button>
       </div>
     </div>
 
-    <div class="product-grid" id="searchGrid" style="margin-top:18px"></div>
+    <div class="MA_product-grid" id="searchGrid" style="margin-top:18px"></div>
   </main>
 
   <div data-layout="footer"></div>

@@ -1,47 +1,47 @@
 <!DOCTYPE html>
 <!--
-    姓名：马欣宇
-    学号：24001010422
-    页面：栏目列表页 list.html
+    姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Doubao
+    页面：栏目列表页：分类筛选、排序、分页
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>全部商品 · 小米商城</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff6900'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial,sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/maxinyu.css">
 </head>
 <body>
   <div data-layout="header"></div>
 
-  <main class="container">
-    <section class="page-hero">
-      <nav class="breadcrumb">
+  <main class="MA_container">
+    <section class="MA_page-hero">
+      <nav class="MA_breadcrumb">
         <a href="index.html">首页</a><span>/</span><span id="crumbNow">全部商品</span>
       </nav>
-      <h1 class="page-title" id="listTitle">全部商品</h1>
-      <p class="page-desc" id="listDesc">按分类浏览商城在售商品，支持排序与分页。</p>
+      <h1 class="MA_page-title" id="listTitle">全部商品</h1>
+      <p class="MA_page-desc" id="listDesc">按分类浏览商城在售商品，支持排序与分页。</p>
     </section>
 
-    <div class="list-layout">
-      <aside class="filter-card">
-        <div class="filter-title">商品分类</div>
-        <div class="filter-links" id="filterLinks"></div>
+    <div class="MA_list-layout">
+      <aside class="MA_filter-card">
+        <div class="MA_filter-title">商品分类</div>
+        <div class="MA_filter-links" id="filterLinks"></div>
       </aside>
 
-      <section class="list-main">
-        <div class="toolbar">
-          <div class="toolbar-info" id="toolbarInfo">正在加载…</div>
-          <div class="sort-tabs" id="sortTabs">
-            <button data-sort="recommend" class="on">综合</button>
+      <section class="MA_list-main">
+        <div class="MA_toolbar">
+          <div class="MA_toolbar-info" id="toolbarInfo">正在加载…</div>
+          <div class="MA_sort-tabs" id="sortTabs">
+            <button data-sort="recommend" class="MA_on">综合</button>
             <button data-sort="sales">销量</button>
             <button data-sort="price-asc">价格 ↑</button>
             <button data-sort="price-desc">价格 ↓</button>
             <button data-sort="newest">最新</button>
           </div>
         </div>
-        <div class="product-grid" id="listGrid"></div>
-        <div class="pagination" id="pagination"></div>
+        <div class="MA_product-grid" id="listGrid"></div>
+        <div class="MA_pagination" id="pagination"></div>
       </section>
     </div>
   </main>

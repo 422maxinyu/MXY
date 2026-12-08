@@ -1,3 +1,7 @@
+/*
+ * 姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Doubao
+ * 文件：admin/admin.js
+ */
 /**
  * 后台管理逻辑（马欣宇 24001010422）
  * 权限拦截 + 仪表盘（ECharts 真实数据）+ 商品/分类/用户三实体增删改查、搜索、分页 + 订单管理 + AI 调用日志
@@ -17,8 +21,8 @@
   };
 
   /* ---------------- 权限拦截 ---------------- */
-  function guard() {
-    session = Api.getSession();
+  function MA_guard() {
+    session = MA_Api.getSession();
     const guardPage = document.getElementById("guardPage");
     const shell = document.getElementById("adminShell");
     if (!session) {
@@ -37,16 +41,16 @@
     shell.hidden = false;
     document.getElementById("adminName").textContent = session.username;
     document.getElementById("adminAvatar").textContent = session.username.slice(0, 1).toUpperCase();
-    document.getElementById("adminMode").textContent = "数据源：" + (Api.mode === "supabase" ? "Supabase 数据库" : "本地演示数据");
+    document.getElementById("adminMode").textContent = "数据源：" + (MA_Api.mode === "supabase" ? "Supabase 数据库" : "本地演示数据");
     return true;
   }
 
   /* ---------------- 通用工具 ---------------- */
-  function money(n) { return "¥" + Number(n).toLocaleString("zh-CN"); }
+  function MA_money(n) { return "¥" + Number(n).toLocaleString("zh-CN"); }
 
-  function pager(container, total, page, size, onChange) {
+  function MA_pager(container, total, page, size, onChange) {
     const pages = Math.max(1, Math.ceil(total / size));
-    let html = '<span class="info">共 ' + total + ' 条 · 第 ' + page + '/' + pages + ' 页</span><div class="pages">';
+    let html = '<span class="MA_info">共 ' + total + ' 条 · 第 ' + page + '/' + pages + ' 页</span><div class="MA_pages">';
     html += '<button data-p="' + (page - 1) + '" ' + (page <= 1 ? "disabled" : "") + '>上一页</button>';
     for (let i = 1; i <= pages; i++) {
       html += '<button data-p="' + i + '" class="' + (i === page ? "on" : "") + '">' + i + '</button>';
@@ -61,32 +65,32 @@
     });
   }
 
-  function openModal(id) { document.getElementById(id).classList.add("on"); }
-  function closeModal(id) { document.getElementById(id).classList.remove("on"); }
-  function askConfirm(text, okText, cb) {
+  function MA_openModal(id) { document.getElementById(id).classList.add("MA_on"); }
+  function MA_closeModal(id) { document.getElementById(id).classList.remove("MA_on"); }
+  function MA_askConfirm(text, okText, cb) {
     document.getElementById("confirmText").textContent = text;
     document.getElementById("confirmOk").textContent = okText || "确认删除";
     confirmCb.fn = cb;
-    openModal("confirmModal");
+    MA_openModal("confirmModal");
   }
 
-  function bindCloseButtons() {
+  function MA_bindCloseButtons() {
     document.querySelectorAll("[data-close]").forEach(function (b) {
-      b.addEventListener("click", function () { closeModal(b.getAttribute("data-close")); });
+      b.addEventListener("click", function () { MA_closeModal(b.getAttribute("data-close")); });
     });
-    document.querySelectorAll(".modal-mask").forEach(function (m) {
-      m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("on"); });
+    document.querySelectorAll(".MA_modal-mask").forEach(function (m) {
+      m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("MA_on"); });
     });
     document.getElementById("confirmOk").addEventListener("click", function () {
       const fn = confirmCb.fn;
-      closeModal("confirmModal");
+      MA_closeModal("confirmModal");
       if (fn) fn();
       confirmCb.fn = null;
     });
   }
 
   /* ---------------- 视图切换 ---------------- */
-  function initNav() {
+  function MA_initNav() {
     const nav = document.getElementById("adminNav");
     const titles = {
       dashboard: ["数据仪表盘", "指标与图表均来自接口实时数据，非静态写死。"],
@@ -98,45 +102,45 @@
     };
     nav.querySelectorAll("button").forEach(function (b) {
       b.addEventListener("click", function () {
-        nav.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
-        b.classList.add("on");
+        nav.querySelectorAll("button").forEach(function (x) { x.classList.remove("MA_on"); });
+        b.classList.add("MA_on");
         const view = b.getAttribute("data-view");
-        document.querySelectorAll(".view").forEach(function (v) {
-          v.classList.toggle("on", v.getAttribute("data-view") === view);
+        document.querySelectorAll(".MA_view").forEach(function (v) {
+          v.classList.toggle("MA_on", v.getAttribute("data-view") === view);
         });
         document.getElementById("viewTitle").textContent = titles[view][0];
         document.getElementById("viewDesc").textContent = titles[view][1];
-        if (view === "dashboard") setTimeout(renderCharts, 60);
-        if (view === "products") loadProducts();
-        if (view === "categories") loadCategories();
-        if (view === "orders") loadOrders();
-        if (view === "users") loadUsers();
-        if (view === "ai") renderAiLogs();
+        if (view === "dashboard") setTimeout(MA_renderCharts, 60);
+        if (view === "products") MA_loadProducts();
+        if (view === "categories") MA_loadCategories();
+        if (view === "orders") MA_loadOrders();
+        if (view === "users") MA_loadUsers();
+        if (view === "ai") MA_renderAiLogs();
       });
     });
   }
 
   /* ---------------- 仪表盘 ---------------- */
-  async function loadDashboard() {
+  async function MA_loadDashboard() {
     const grid = document.getElementById("kpiGrid");
-    grid.innerHTML = '<div class="kpi"><span>加载中…</span><b>—</b></div>'.repeat(4);
+    grid.innerHTML = '<div class="MA_kpi"><span>加载中…</span><b>—</b></div>'.repeat(4);
     try {
-      const s = await Api.getStats();
+      const s = await MA_Api.getStats();
       grid.innerHTML =
-        '<div class="kpi"><span>商品总数</span><b>' + s.productCount + '</b><i>' + iconSvg("box") + '</i><div class="trend">库存 ' + s.stockTotal + ' 件</div></div>' +
-        '<div class="kpi"><span>订单总数</span><b>' + s.orderCount + '</b><i>' + iconSvg("order") + '</i><div class="trend">含全部状态</div></div>' +
-        '<div class="kpi"><span>累计销售额</span><b>' + money(s.revenue) + '</b><i>' + iconSvg("money") + '</i><div class="trend">不含已取消订单</div></div>' +
-        '<div class="kpi"><span>注册用户</span><b>' + s.userCount + '</b><i>' + iconSvg("user") + '</i><div class="trend">可用于权限演示</div></div>';
+        '<div class="MA_kpi"><span>商品总数</span><b>' + s.productCount + '</b><i>' + MA_iconSvg("box") + '</i><div class="MA_trend">库存 ' + s.stockTotal + ' 件</div></div>' +
+        '<div class="MA_kpi"><span>订单总数</span><b>' + s.orderCount + '</b><i>' + MA_iconSvg("order") + '</i><div class="MA_trend">含全部状态</div></div>' +
+        '<div class="MA_kpi"><span>累计销售额</span><b>' + MA_money(s.revenue) + '</b><i>' + MA_iconSvg("money") + '</i><div class="MA_trend">不含已取消订单</div></div>' +
+        '<div class="MA_kpi"><span>注册用户</span><b>' + s.userCount + '</b><i>' + MA_iconSvg("user") + '</i><div class="MA_trend">可用于权限演示</div></div>';
       document.getElementById("catTotal").textContent = s.productCount;
       window.__stats = s;
-      renderCharts();
-      renderTopProducts();
+      MA_renderCharts();
+      MA_renderTopProducts();
     } catch (e) {
-      grid.innerHTML = '<p class="section-sub">统计加载失败：' + e.message + '</p>';
+      grid.innerHTML = '<p class="MA_section-sub">统计加载失败：' + MA_escapeHtml(e.message) + '</p>';
     }
   }
 
-  function iconSvg(name) {
+  function MA_iconSvg(name) {
     const map = {
       box: '<path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="M4 7.5 12 12l8-4.5"/>',
       order: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6"/><path d="M9 11h6"/>',
@@ -146,7 +150,7 @@
     return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6">' + (map[name] || "") + '</svg>';
   }
 
-  function renderCharts() {
+  function MA_renderCharts() {
     const s = window.__stats;
     if (!s || typeof echarts === "undefined") return;
     const orange = "#ff6900", ink = "#14161a", muted = "#737a82", line = "#e9ebef";
@@ -204,89 +208,89 @@
     });
   }
 
-  async function renderTopProducts() {
+  async function MA_renderTopProducts() {
     const box = document.getElementById("topProducts");
     try {
-      const res = await Api.getProducts({ page: 1, size: 5, sort: "sales" });
+      const res = await MA_Api.getProducts({ page: 1, size: 5, sort: "sales" });
       box.innerHTML = '<table style="min-width:auto"><tbody>' + res.items.map(function (p, i) {
         return '<tr><td style="width:34px;color:#ff6900;font-weight:600">' + (i + 1) + '</td>' +
-          '<td><div class="cell-name">' + p.name + '</div><div class="cell-sub">' + (p.tags || "") + '</div></td>' +
-          '<td style="text-align:right;white-space:nowrap"><b>' + p.sales + '</b><div class="cell-sub">销量</div></td></tr>';
+          '<td><div class="MA_cell-name">' + MA_escapeHtml(p.name) + '</div><div class="MA_cell-sub">' + MA_escapeHtml(p.tags || "") + '</div></td>' +
+          '<td style="text-align:right;white-space:nowrap"><b>' + p.sales + '</b><div class="MA_cell-sub">销量</div></td></tr>';
       }).join("") + '</tbody></table>';
     } catch (e) {
-      box.innerHTML = '<p class="cell-sub">加载失败</p>';
+      box.innerHTML = '<p class="MA_cell-sub">加载失败</p>';
     }
   }
 
   /* ---------------- 商品 ---------------- */
-  function categoryName(id) {
+  function MA_categoryName(id) {
     const c = categories.find(function (x) { return String(x.id) === String(id); });
     return c ? c.name : "未分类";
   }
 
-  async function loadProducts() {
+  async function MA_loadProducts() {
     const st = state.products;
     const tbody = document.getElementById("productTbody");
     tbody.innerHTML = '<tr><td colspan="7" style="color:#737a82">加载中…</td></tr>';
     try {
-      const res = await Api.getProducts({ page: st.page, size: st.size, keyword: st.keyword, category: st.category });
+      const res = await MA_Api.getProducts({ page: st.page, size: st.size, keyword: st.keyword, category: st.category });
       allProducts = res.items;
       tbody.innerHTML = res.items.map(function (p) {
         return '<tr>' +
           '<td style="color:#737a82">' + p.id + '</td>' +
-          '<td><div style="display:flex;gap:10px;align-items:center"><img class="cell-img" src="' + UI_BASE() + p.image + '" alt="">' +
-          '<div><div class="cell-name">' + p.name + '</div><div class="cell-sub">' + (p.subtitle || "") + '</div></div></div></td>' +
-          '<td><span class="badge gray">' + categoryName(p.category_id) + '</span></td>' +
-          '<td><b style="color:#ff6900">' + money(p.price) + '</b><div class="cell-sub">' + (p.old_price ? "原价 " + money(p.old_price) : "") + '</div></td>' +
+          '<td><div style="display:flex;gap:10px;align-items:center"><img class="MA_cell-img" src="' + MA_UI_BASE() + MA_escapeHtml(p.image) + '" alt="">' +
+          '<div><div class="MA_cell-name">' + MA_escapeHtml(p.name) + '</div><div class="MA_cell-sub">' + MA_escapeHtml(p.subtitle || "") + '</div></div></div></td>' +
+          '<td><span class="MA_badge MA_gray">' + MA_escapeHtml(MA_categoryName(p.category_id)) + '</span></td>' +
+          '<td><b style="color:#ff6900">' + MA_money(p.price) + '</b><div class="MA_cell-sub">' + (p.old_price ? "原价 " + MA_money(p.old_price) : "") + '</div></td>' +
           '<td>' + p.stock + '</td>' +
           '<td>' + p.sales + '</td>' +
-          '<td><div class="row-actions">' +
-          '<button class="btn btn-ghost btn-sm" data-edit="' + p.id + '">编辑</button>' +
-          '<button class="btn btn-danger btn-sm" data-del="' + p.id + '">删除</button>' +
+          '<td><div class="MA_row-actions">' +
+          '<button class="MA_btn MA_btn-ghost MA_btn-sm" data-edit="' + p.id + '">编辑</button>' +
+          '<button class="MA_btn MA_btn-danger MA_btn-sm" data-del="' + p.id + '">删除</button>' +
           '</div></td></tr>';
       }).join("") || '<tr><td colspan="7" style="color:#737a82">没有找到匹配的商品</td></tr>';
 
       tbody.querySelectorAll("[data-edit]").forEach(function (b) {
-        b.addEventListener("click", function () { openProductModal(b.getAttribute("data-edit")); });
+        b.addEventListener("click", function () { MA_openProductModal(b.getAttribute("data-edit")); });
       });
       tbody.querySelectorAll("[data-del]").forEach(function (b) {
         b.addEventListener("click", function () {
           const id = b.getAttribute("data-del");
           const p = allProducts.find(function (x) { return String(x.id) === String(id); });
-          askConfirm('确定删除商品「' + (p ? p.name : id) + '」吗？该操作不可恢复。', "确认删除", async function () {
-            await Api.deleteProduct(id);
-            toastInline("商品已删除");
-            loadProducts();
+          MA_askConfirm('确定删除商品「' + (p ? p.name : id) + '」吗？该操作不可恢复。', "确认删除", async function () {
+            await MA_Api.deleteProduct(id);
+            MA_toastInline("商品已删除");
+            MA_loadProducts();
           });
         });
       });
-      pager(document.getElementById("productPager"), res.total, res.page, res.size, function (n) {
-        st.page = n; loadProducts();
+      MA_pager(document.getElementById("productPager"), res.total, res.page, res.size, function (n) {
+        st.page = n; MA_loadProducts();
       });
     } catch (e) {
-      tbody.innerHTML = '<tr><td colspan="7" style="color:#d93025">加载失败：' + e.message + '</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" style="color:#d93025">加载失败：' + MA_escapeHtml(e.message) + '</td></tr>';
     }
   }
 
-  function UI_BASE() { return window.APP_BASE || "../"; }
+  function MA_UI_BASE() { return window.MA_APP_BASE || "../"; }
 
-  function fillCategorySelects() {
+  function MA_fillCategorySelects() {
     const filter = document.getElementById("productCategoryFilter");
     const formSelect = document.getElementById("pfCategory");
-    const opts = categories.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join("");
+    const opts = categories.map(function (c) { return '<option value="' + c.id + '">' + MA_escapeHtml(c.name) + '</option>'; }).join("");
     filter.innerHTML = '<option value="">全部分类</option>' + opts;
     if (!formSelect.options.length) formSelect.innerHTML = opts;
     filter.value = state.products.category || "";
   }
 
-  function openProductModal(id) {
+  function MA_openProductModal(id) {
     const modal = document.getElementById("productModal");
     const title = document.getElementById("productModalTitle");
     const msg = document.getElementById("productMsg");
     msg.textContent = "";
     if (id) {
       title.textContent = "编辑商品 #" + id;
-      Api.getProduct(id).then(function (p) {
+      MA_Api.getProduct(id).then(function (p) {
         document.getElementById("pfId").value = p.id;
         document.getElementById("pfName").value = p.name;
         document.getElementById("pfSubtitle").value = p.subtitle || "";
@@ -300,7 +304,7 @@
         document.getElementById("pfImage").value = p.image;
         document.getElementById("pfSpecs").value = p.specs || "";
         document.getElementById("pfDescription").value = p.description || "";
-        openModal("productModal");
+        MA_openModal("productModal");
       });
     } else {
       title.textContent = "新增商品";
@@ -308,34 +312,34 @@
       document.getElementById("pfId").value = "";
       document.getElementById("pfSales").value = 0;
       document.getElementById("pfImage").value = "images/p_band.jpg";
-      openModal("productModal");
+      MA_openModal("productModal");
     }
   }
 
-  function initProductForm() {
-    document.getElementById("addProductBtn").addEventListener("click", function () { openProductModal(); });
-    document.getElementById("productSearch").addEventListener("input", debounce(function (e) {
+  function MA_initProductForm() {
+    document.getElementById("addProductBtn").addEventListener("click", function () { MA_openProductModal(); });
+    document.getElementById("productSearch").addEventListener("input", MA_debounce(function (e) {
       state.products.keyword = e.target.value.trim();
       state.products.page = 1;
-      loadProducts();
+      MA_loadProducts();
     }, 300));
     document.getElementById("productCategoryFilter").addEventListener("change", function (e) {
       state.products.category = e.target.value;
       state.products.page = 1;
-      loadProducts();
+      MA_loadProducts();
     });
 
     const aiBtn = document.getElementById("aiCopyBtn");
     if (aiBtn) {
       aiBtn.addEventListener("click", async function () {
         const name = document.getElementById("pfName").value.trim();
-        if (!name) { toastInline("请先填写商品名称"); return; }
+        if (!name) { MA_toastInline("请先填写商品名称"); return; }
         const catSel = document.getElementById("pfCategory");
         const oldText = aiBtn.textContent;
         aiBtn.disabled = true;
         aiBtn.textContent = "生成中…";
         try {
-          const res = await Api.aiCopy({
+          const res = await MA_Api.aiCopy({
             name: name,
             category: catSel.options[catSel.selectedIndex] ? catSel.options[catSel.selectedIndex].text : "",
             price: document.getElementById("pfPrice").value,
@@ -347,9 +351,9 @@
           });
           document.getElementById("pfSubtitle").value = res.subtitle;
           document.getElementById("pfDescription").value = res.description;
-          toastInline(res.source.indexOf("llm") === 0 ? "已由大模型生成文案，可在 AI 调用日志中查看" : "已用本地模板生成文案，可在 AI 调用日志中查看");
+          MA_toastInline(res.source.indexOf("llm") === 0 ? "已由大模型生成文案，可在 AI 调用日志中查看" : "已用本地模板生成文案，可在 AI 调用日志中查看");
         } catch (err) {
-          toastInline("生成失败：" + err.message);
+          MA_toastInline("生成失败：" + err.message);
         } finally {
           aiBtn.disabled = false;
           aiBtn.textContent = oldText;
@@ -380,10 +384,10 @@
       }
       try {
         if (id) data.id = Number(id);
-        await Api.saveProduct(data, id || null);
-        closeModal("productModal");
-        toastInline(id ? "商品已更新" : "商品已新增");
-        loadProducts();
+        await MA_Api.saveProduct(data, id || null);
+        MA_closeModal("productModal");
+        MA_toastInline(id ? "商品已更新" : "商品已新增");
+        MA_loadProducts();
       } catch (err) {
         msg.textContent = "保存失败：" + err.message;
       }
@@ -391,14 +395,14 @@
   }
 
   /* ---------------- 分类 ---------------- */
-  async function loadCategories() {
+  async function MA_loadCategories() {
     const st = state.categories;
     const tbody = document.getElementById("categoryTbody");
     tbody.innerHTML = '<tr><td colspan="6" style="color:#737a82">加载中…</td></tr>';
     try {
-      categories = await Api.getCategories();
-      fillCategorySelects();
-      const all = await Api.getProducts({ page: 1, size: 100 });
+      categories = await MA_Api.getCategories();
+      MA_fillCategorySelects();
+      const all = await MA_Api.getProducts({ page: 1, size: 100 });
       const counts = {};
       all.items.forEach(function (p) { counts[p.category_id] = (counts[p.category_id] || 0) + 1; });
 
@@ -406,38 +410,38 @@
       const pageItems = filtered.slice((st.page - 1) * st.size, st.page * st.size);
       tbody.innerHTML = pageItems.map(function (c) {
         return '<tr><td style="color:#737a82">' + c.id + '</td>' +
-          '<td class="cell-name">' + c.name + '</td>' +
-          '<td><span class="badge gray">' + (c.slug || "-") + '</span></td>' +
+          '<td class="MA_cell-name">' + MA_escapeHtml(c.name) + '</td>' +
+          '<td><span class="MA_badge MA_gray">' + MA_escapeHtml(c.slug || "-") + '</span></td>' +
           '<td>' + (c.sort || 0) + '</td>' +
           '<td>' + (counts[c.id] || 0) + ' 款</td>' +
-          '<td><div class="row-actions">' +
-          '<button class="btn btn-ghost btn-sm" data-cedit="' + c.id + '">编辑</button>' +
-          '<button class="btn btn-danger btn-sm" data-cdel="' + c.id + '">删除</button></div></td></tr>';
+          '<td><div class="MA_row-actions">' +
+          '<button class="MA_btn MA_btn-ghost MA_btn-sm" data-cedit="' + c.id + '">编辑</button>' +
+          '<button class="MA_btn MA_btn-danger MA_btn-sm" data-cdel="' + c.id + '">删除</button></div></td></tr>';
       }).join("") || '<tr><td colspan="6" style="color:#737a82">没有匹配的分类</td></tr>';
 
       tbody.querySelectorAll("[data-cedit]").forEach(function (b) {
-        b.addEventListener("click", function () { openCategoryModal(b.getAttribute("data-cedit")); });
+        b.addEventListener("click", function () { MA_openCategoryModal(b.getAttribute("data-cedit")); });
       });
       tbody.querySelectorAll("[data-cdel]").forEach(function (b) {
         b.addEventListener("click", function () {
           const id = b.getAttribute("data-cdel");
           const c = categories.find(function (x) { return String(x.id) === String(id); });
-          askConfirm('删除分类「' + (c ? c.name : id) + '」？分类下的商品不会被删除，但会失去归类。', "确认删除", async function () {
-            await Api.deleteCategory(id);
-            toastInline("分类已删除");
+          MA_askConfirm('删除分类「' + (c ? c.name : id) + '」？分类下的商品不会被删除，但会失去归类。', "确认删除", async function () {
+            await MA_Api.deleteCategory(id);
+            MA_toastInline("分类已删除");
             state.categories.page = 1;
-            loadCategories();
-            loadProducts();
+            MA_loadCategories();
+            MA_loadProducts();
           });
         });
       });
-      pager(document.getElementById("categoryPager"), filtered.length, st.page, st.size, function (n) { st.page = n; loadCategories(); });
+      MA_pager(document.getElementById("categoryPager"), filtered.length, st.page, st.size, function (n) { st.page = n; MA_loadCategories(); });
     } catch (e) {
-      tbody.innerHTML = '<tr><td colspan="6" style="color:#d93025">加载失败：' + e.message + '</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="color:#d93025">加载失败：' + MA_escapeHtml(e.message) + '</td></tr>';
     }
   }
 
-  function openCategoryModal(id) {
+  function MA_openCategoryModal(id) {
     const msg = document.getElementById("categoryMsg");
     msg.textContent = "";
     if (id) {
@@ -454,15 +458,15 @@
       document.getElementById("cfId").value = "";
       document.getElementById("cfSort").value = categories.length + 1;
     }
-    openModal("categoryModal");
+    MA_openModal("categoryModal");
   }
 
-  function initCategoryForm() {
-    document.getElementById("addCategoryBtn").addEventListener("click", function () { openCategoryModal(); });
-    document.getElementById("categorySearch").addEventListener("input", debounce(function (e) {
+  function MA_initCategoryForm() {
+    document.getElementById("addCategoryBtn").addEventListener("click", function () { MA_openCategoryModal(); });
+    document.getElementById("categorySearch").addEventListener("input", MA_debounce(function (e) {
       state.categories.keyword = e.target.value.trim();
       state.categories.page = 1;
-      loadCategories();
+      MA_loadCategories();
     }, 300));
     document.getElementById("categoryForm").addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -475,11 +479,11 @@
       };
       if (!data.name) { document.getElementById("categoryMsg").textContent = "请填写分类名称"; return; }
       try {
-        await Api.saveCategory(data, id || null);
-        closeModal("categoryModal");
-        toastInline(id ? "分类已更新" : "分类已新增");
-        loadCategories();
-        loadProducts();
+        await MA_Api.saveCategory(data, id || null);
+        MA_closeModal("categoryModal");
+        MA_toastInline(id ? "分类已更新" : "分类已新增");
+        MA_loadCategories();
+        MA_loadProducts();
       } catch (err) {
         document.getElementById("categoryMsg").textContent = "保存失败：" + err.message;
       }
@@ -487,86 +491,86 @@
   }
 
   /* ---------------- 订单 ---------------- */
-  async function loadOrders() {
+  async function MA_loadOrders() {
     const st = state.orders;
     const tbody = document.getElementById("orderTbody");
     tbody.innerHTML = '<tr><td colspan="6" style="color:#737a82">加载中…</td></tr>';
     try {
-      const res = await Api.getOrders({ page: st.page, size: st.size, keyword: st.keyword, status: st.status });
+      const res = await MA_Api.getOrders({ page: st.page, size: st.size, keyword: st.keyword, status: st.status });
       tbody.innerHTML = res.items.map(function (o) {
         const first = (o.items || [])[0] || { name: "—", qty: 0 };
         const more = (o.items || []).length > 1 ? ' 等 ' + o.items.length + ' 件' : "";
         return '<tr>' +
           '<td style="font-weight:600">#' + o.id + '</td>' +
-          '<td><div class="cell-name">' + first.name + more + '</div><div class="cell-sub">数量 ×' + first.qty + '</div></td>' +
-          '<td><b style="color:#ff6900">' + money(o.total) + '</b></td>' +
-          '<td style="color:#737a82">' + o.created_at + '</td>' +
-          '<td><select class="status-select" data-oid="' + o.id + '">' +
+          '<td><div class="MA_cell-name">' + MA_escapeHtml(first.name) + MA_escapeHtml(more) + '</div><div class="MA_cell-sub">数量 ×' + first.qty + '</div></td>' +
+          '<td><b style="color:#ff6900">' + MA_money(o.total) + '</b></td>' +
+          '<td style="color:#737a82">' + MA_escapeHtml(o.created_at) + '</td>' +
+          '<td><select class="MA_status-select" data-oid="' + o.id + '">' +
           ["待发货", "已发货", "已完成", "已取消"].map(function (s) {
             return '<option ' + (s === o.status ? "selected" : "") + '>' + s + '</option>';
           }).join("") + '</select></td>' +
-          '<td><button class="btn btn-danger btn-sm" data-odel="' + o.id + '">删除</button></td></tr>';
+          '<td><button class="MA_btn MA_btn-danger MA_btn-sm" data-odel="' + o.id + '">删除</button></td></tr>';
       }).join("") || '<tr><td colspan="6" style="color:#737a82">没有匹配的订单</td></tr>';
 
       tbody.querySelectorAll("[data-oid]").forEach(function (sel) {
         sel.addEventListener("change", async function () {
           try {
-            await Api.updateOrderStatus(sel.getAttribute("data-oid"), sel.value);
-            toastInline("订单状态已更新为「" + sel.value + "」");
-            loadDashboard();
-          } catch (e) { toastInline("更新失败：" + e.message); }
+            await MA_Api.updateOrderStatus(sel.getAttribute("data-oid"), sel.value);
+            MA_toastInline("订单状态已更新为「" + sel.value + "」");
+            MA_loadDashboard();
+          } catch (e) { MA_toastInline("更新失败：" + e.message); }
         });
       });
       tbody.querySelectorAll("[data-odel]").forEach(function (b) {
         b.addEventListener("click", function () {
           const id = b.getAttribute("data-odel");
-          askConfirm("确定删除订单 #" + id + " 吗？", "确认删除", async function () {
-            await Api.deleteOrder(id);
-            toastInline("订单已删除");
-            loadOrders();
-            loadDashboard();
+          MA_askConfirm("确定删除订单 #" + id + " 吗？", "确认删除", async function () {
+            await MA_Api.deleteOrder(id);
+            MA_toastInline("订单已删除");
+            MA_loadOrders();
+            MA_loadDashboard();
           });
         });
       });
-      pager(document.getElementById("orderPager"), res.total, res.page, res.size, function (n) { st.page = n; loadOrders(); });
+      MA_pager(document.getElementById("orderPager"), res.total, res.page, res.size, function (n) { st.page = n; MA_loadOrders(); });
     } catch (e) {
-      tbody.innerHTML = '<tr><td colspan="6" style="color:#d93025">加载失败：' + e.message + '</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="color:#d93025">加载失败：' + MA_escapeHtml(e.message) + '</td></tr>';
     }
   }
 
-  function initOrderFilters() {
-    document.getElementById("orderSearch").addEventListener("input", debounce(function (e) {
+  function MA_initOrderFilters() {
+    document.getElementById("orderSearch").addEventListener("input", MA_debounce(function (e) {
       state.orders.keyword = e.target.value.trim();
       state.orders.page = 1;
-      loadOrders();
+      MA_loadOrders();
     }, 300));
     document.getElementById("orderStatusFilter").addEventListener("change", function (e) {
       state.orders.status = e.target.value;
       state.orders.page = 1;
-      loadOrders();
+      MA_loadOrders();
     });
   }
 
   /* ---------------- 用户 ---------------- */
-  async function loadUsers() {
+  async function MA_loadUsers() {
     const st = state.users;
     const tbody = document.getElementById("userTbody");
     tbody.innerHTML = '<tr><td colspan="6" style="color:#737a82">加载中…</td></tr>';
     try {
-      const users = await Api.getUsers();
+      const users = await MA_Api.getUsers();
       const filtered = users.filter(function (u) {
         return !st.keyword || u.username.indexOf(st.keyword) > -1 || String(u.phone || "").indexOf(st.keyword) > -1;
       });
       const pageItems = filtered.slice((st.page - 1) * st.size, st.page * st.size);
       tbody.innerHTML = pageItems.map(function (u) {
         return '<tr><td style="color:#737a82">' + u.id + '</td>' +
-          '<td class="cell-name">' + u.username + '</td>' +
-          '<td>' + (u.phone || "—") + '</td>' +
+          '<td class="MA_cell-name">' + MA_escapeHtml(u.username) + '</td>' +
+          '<td>' + MA_escapeHtml(u.phone || "—") + '</td>' +
           '<td><span class="badge ' + (u.role === "admin" ? "orange" : "gray") + '">' + (u.role === "admin" ? "管理员" : "普通用户") + '</span></td>' +
-          '<td style="color:#737a82">' + (u.created_at || "—") + '</td>' +
-          '<td><div class="row-actions">' +
-          '<button class="btn btn-ghost btn-sm" data-uedit="' + u.id + '">编辑</button>' +
-          '<button class="btn btn-danger btn-sm" data-udel="' + u.id + '">删除</button></div></td></tr>';
+          '<td style="color:#737a82">' + MA_escapeHtml(u.created_at || "—") + '</td>' +
+          '<td><div class="MA_row-actions">' +
+          '<button class="MA_btn MA_btn-ghost MA_btn-sm" data-uedit="' + u.id + '">编辑</button>' +
+          '<button class="MA_btn MA_btn-danger MA_btn-sm" data-udel="' + u.id + '">删除</button></div></td></tr>';
       }).join("") || '<tr><td colspan="6" style="color:#737a82">没有匹配的用户</td></tr>';
 
       tbody.querySelectorAll("[data-uedit]").forEach(function (b) {
@@ -579,39 +583,39 @@
           document.getElementById("ufPassword").value = u.password || "";
           document.getElementById("ufRole").value = u.role || "user";
           document.getElementById("userMsg").textContent = "";
-          openModal("userModal");
+          MA_openModal("userModal");
         });
       });
       tbody.querySelectorAll("[data-udel]").forEach(function (b) {
         b.addEventListener("click", function () {
           const id = b.getAttribute("data-udel");
-          if (String(id) === String(session.id)) { toastInline("不能删除当前登录的管理员账号"); return; }
-          askConfirm("确定删除该用户吗？", "确认删除", async function () {
-            await Api.deleteUser(id);
-            toastInline("用户已删除");
-            loadUsers();
-            loadDashboard();
+          if (String(id) === String(session.id)) { MA_toastInline("不能删除当前登录的管理员账号"); return; }
+          MA_askConfirm("确定删除该用户吗？", "确认删除", async function () {
+            await MA_Api.deleteUser(id);
+            MA_toastInline("用户已删除");
+            MA_loadUsers();
+            MA_loadDashboard();
           });
         });
       });
-      pager(document.getElementById("userPager"), filtered.length, st.page, st.size, function (n) { st.page = n; loadUsers(); });
+      MA_pager(document.getElementById("userPager"), filtered.length, st.page, st.size, function (n) { st.page = n; MA_loadUsers(); });
     } catch (e) {
-      tbody.innerHTML = '<tr><td colspan="6" style="color:#d93025">加载失败：' + e.message + '</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="color:#d93025">加载失败：' + MA_escapeHtml(e.message) + '</td></tr>';
     }
   }
 
-  function initUserForm() {
+  function MA_initUserForm() {
     document.getElementById("addUserBtn").addEventListener("click", function () {
       document.getElementById("userModalTitle").textContent = "新增用户";
       document.getElementById("userForm").reset();
       document.getElementById("ufId").value = "";
       document.getElementById("userMsg").textContent = "";
-      openModal("userModal");
+      MA_openModal("userModal");
     });
-    document.getElementById("userSearch").addEventListener("input", debounce(function (e) {
+    document.getElementById("userSearch").addEventListener("input", MA_debounce(function (e) {
       state.users.keyword = e.target.value.trim();
       state.users.page = 1;
-      loadUsers();
+      MA_loadUsers();
     }, 300));
     document.getElementById("userForm").addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -627,11 +631,11 @@
         return;
       }
       try {
-        await Api.saveUser(data, id || null);
-        closeModal("userModal");
-        toastInline(id ? "用户已更新" : "用户已新增");
-        loadUsers();
-        loadDashboard();
+        await MA_Api.saveUser(data, id || null);
+        MA_closeModal("userModal");
+        MA_toastInline(id ? "用户已更新" : "用户已新增");
+        MA_loadUsers();
+        MA_loadDashboard();
       } catch (err) {
         document.getElementById("userMsg").textContent = "保存失败：" + err.message;
       }
@@ -639,32 +643,32 @@
   }
 
   /* ---------------- AI 日志 ---------------- */
-  function renderAiLogs() {
+  function MA_renderAiLogs() {
     const box = document.getElementById("aiLogList");
-    const logs = Api.getAiLogs();
+    const logs = MA_Api.getAiLogs();
     if (!logs.length) {
-      box.innerHTML = '<div class="cart-empty" style="padding:50px 0;color:#737a82">' +
+      box.innerHTML = '<div class="MA_cart-empty" style="padding:50px 0;color:#737a82">' +
         '暂无调用记录。去前台首页的「AI 智能导购」提问一次，或在商品管理里点「AI 生成卖点文案」，这里就会记录模型、提示词与耗时。</div>';
       return;
     }
     box.innerHTML = logs.map(function (l) {
-      return '<div class="log-item">' +
-        '<div class="log-top"><b>' + l.time + '</b>' +
-        '<span class="badge ' + (l.ok ? "green" : "orange") + '">' + (l.ok ? "成功" : "降级") + '</span>' +
-        '<span>模型：' + l.model + '</span><span>耗时：' + l.latency + '</span><span>来源：' + l.source + '</span></div>' +
-        '<div class="log-prompt">❓ ' + escapeHtml(l.prompt) + '</div>' +
-        '<div class="log-answer">💬 ' + escapeHtml(l.answer) + '</div></div>';
+      return '<div class="MA_log-item">' +
+        '<div class="MA_log-top"><b>' + MA_escapeHtml(l.time) + '</b>' +
+        '<span class="badge ' + (l.MA_ok ? "green" : "orange") + '">' + (l.ok ? "成功" : "降级") + '</span>' +
+        '<span>模型：' + MA_escapeHtml(l.model) + '</span><span>耗时：' + MA_escapeHtml(l.latency) + '</span><span>来源：' + MA_escapeHtml(l.source) + '</span></div>' +
+        '<div class="MA_log-prompt">❓ ' + MA_escapeHtml(l.prompt) + '</div>' +
+        '<div class="MA_log-answer">💬 ' + MA_escapeHtml(l.answer) + '</div></div>';
     }).join("");
   }
 
-  function escapeHtml(s) {
+  function MA_escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
 
   /* ---------------- 小工具 ---------------- */
-  function debounce(fn, delay) {
+  function MA_debounce(fn, delay) {
     let t = null;
     return function (e) {
       clearTimeout(t);
@@ -673,7 +677,7 @@
     };
   }
 
-  function toastInline(text) {
+  function MA_toastInline(text) {
     let box = document.getElementById("adminToast");
     if (!box) {
       box = document.createElement("div");
@@ -687,14 +691,14 @@
     box.__t = setTimeout(function () { box.style.opacity = "0"; }, 2400);
   }
 
-  function initMisc() {
+  function MA_initMisc() {
     document.getElementById("adminLogout").addEventListener("click", function () {
-      Api.logout();
+      MA_Api.logout();
       location.href = "../login.html";
     });
     document.getElementById("refreshAiLogs").addEventListener("click", function () {
-      renderAiLogs();
-      toastInline("日志已刷新");
+      MA_renderAiLogs();
+      MA_toastInline("日志已刷新");
     });
     window.addEventListener("resize", function () {
       Object.keys(charts).forEach(function (k) { if (charts[k]) charts[k].resize(); });
@@ -703,19 +707,19 @@
 
   /* ---------------- 启动 ---------------- */
   document.addEventListener("DOMContentLoaded", async function () {
-    if (!guard()) return;
-    bindCloseButtons();
-    initNav();
-    initMisc();
-    initProductForm();
-    initCategoryForm();
-    initOrderFilters();
-    initUserForm();
+    if (!MA_guard()) return;
+    MA_bindCloseButtons();
+    MA_initNav();
+    MA_initMisc();
+    MA_initProductForm();
+    MA_initCategoryForm();
+    MA_initOrderFilters();
+    MA_initUserForm();
 
-    await loadDashboard();
+    await MA_loadDashboard();
     try {
-      categories = await Api.getCategories();
-      fillCategorySelects();
+      categories = await MA_Api.getCategories();
+      MA_fillCategorySelects();
     } catch (e) { /* 忽略 */ }
   });
 })();

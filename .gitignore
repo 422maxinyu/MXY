@@ -18,6 +18,17 @@ desktop.ini
 
 # 截图与自测脚本（本地临时工具，不交付）
 .shots/
+.screenshots/
+.trae-html-share-packages/
+
+# 本地临时工作目录（不交付）
+report_work/
+_pylibs/
+_zip_stage/
 
 # 本地私密配置（含模型密钥，只在自己电脑上使用）
 frontend/js/config.secret.js
+
+# 构建与截图临时目录
+.tmp/
+

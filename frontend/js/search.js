@@ -1,3 +1,7 @@
+/*
+ * 姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Doubao
+ * 文件：js/search.js
+ */
 /**
  * 搜索页逻辑（马欣宇 24001010422）
  * 关键词搜索 / 搜索历史（localStorage）/ 热门词 / 排序
@@ -8,38 +12,38 @@
   let keyword = new URLSearchParams(location.search).get("kw") || "";
   let sort = "recommend";
 
-  function getHistory() {
+  function MA_getHistory() {
     try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) { return []; }
   }
-  function pushHistory(kw) {
-    let list = getHistory().filter(function (x) { return x !== kw; });
+  function MA_pushHistory(kw) {
+    let list = MA_getHistory().filter(function (x) { return x !== kw; });
     list.unshift(kw);
     localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 8)));
   }
 
-  function renderHistory() {
+  function MA_renderHistory() {
     const box = document.getElementById("historyChips");
-    const list = getHistory();
+    const list = MA_getHistory();
     if (!list.length) {
-      box.innerHTML = '<span class="section-sub">还没有搜索记录，试试下面的热门关键词。</span>';
+      box.innerHTML = '<span class="MA_section-sub">还没有搜索记录，试试下面的热门关键词。</span>';
     } else {
       box.innerHTML = list.map(function (k) {
-        return '<button type="button" class="swatch" data-kw="' + k + '">' + k + '</button>';
+        return '<button type="button" class="MA_swatch" data-kw="' + MA_UI.escape(k) + '">' + MA_UI.escape(k) + '</button>';
       }).join("");
 
       box.querySelectorAll("button").forEach(function (b) {
-        b.addEventListener("click", function () { keyword = b.getAttribute("data-kw"); search(); });
+        b.addEventListener("click", function () { keyword = b.getAttribute("data-kw"); MA_search(); });
       });
     }
     document.getElementById("hotChips").innerHTML = HOT.map(function (k) {
-      return '<button type="button" class="swatch" data-kw="' + k + '">' + k + '</button>';
+      return '<button type="button" class="MA_swatch" data-kw="' + MA_UI.escape(k) + '">' + MA_UI.escape(k) + '</button>';
     }).join("");
     document.getElementById("hotChips").querySelectorAll("button").forEach(function (b) {
-      b.addEventListener("click", function () { keyword = b.getAttribute("data-kw"); search(); });
+      b.addEventListener("click", function () { keyword = b.getAttribute("data-kw"); MA_search(); });
     });
   }
 
-  async function search() {
+  async function MA_search() {
     const grid = document.getElementById("searchGrid");
     const toolbar = document.getElementById("resultToolbar");
     const info = document.getElementById("resultInfo");
@@ -61,48 +65,48 @@
     info.textContent = "正在搜索…";
 
     try {
-      const res = await Api.getProducts({ keyword: keyword, page: 1, size: 12, sort: sort });
+      const res = await MA_Api.getProducts({ keyword: keyword, page: 1, size: 12, sort: sort });
       if (!res.items.length) {
         desc.textContent = "没有找到相关商品，换个关键词试试。";
         info.textContent = "共 0 件商品";
-        grid.innerHTML = '<div class="empty-state"><div class="big">' + UI.icons("search", 40) +
-          '</div><p>没有找到与“' + keyword + '”相关的商品</p><a class="btn btn-ghost btn-sm" href="list.html">去逛逛全部商品</a></div>';
+        grid.innerHTML = '<div class="MA_empty-state"><div class="MA_big">' + MA_UI.icons("search", 40) +
+          '</div><p>没有找到与“' + MA_UI.escape(keyword) + '”相关的商品</p><a class="MA_btn MA_btn-ghost MA_btn-sm" href="list.html">去逛逛全部商品</a></div>';
         return;
       }
       desc.textContent = "在售商品中匹配到相关结果，可按销量或价格重新排序。";
       info.innerHTML = '共找到 <b>' + res.total + '</b> 件相关商品';
-      grid.innerHTML = res.items.map(UI.productCard).join("");
+      grid.innerHTML = res.items.map(MA_UI.productCard).join("");
     } catch (e) {
       info.textContent = "搜索失败：" + e.message;
     }
   }
 
-  function initSort() {
+  function MA_initSort() {
     const tabs = document.getElementById("searchSortTabs");
     tabs.querySelectorAll("button").forEach(function (b) {
       b.addEventListener("click", function () {
-        tabs.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
-        b.classList.add("on");
+        tabs.querySelectorAll("button").forEach(function (x) { x.classList.remove("MA_on"); });
+        b.classList.add("MA_on");
         sort = b.getAttribute("data-sort");
-        search();
+        MA_search();
       });
     });
   }
 
-  function init() {
-    renderHistory();
-    initSort();
+  function MA_init() {
+    MA_renderHistory();
+    MA_initSort();
     if (keyword) {
-      pushHistory(keyword);
+      MA_pushHistory(keyword);
       document.getElementById("historyPanel").hidden = true;
       const input = document.getElementById("globalSearch");
       if (input) input.value = keyword;
-      search();
+      MA_search();
     }
     document.getElementById("clearHistory").addEventListener("click", function () {
       localStorage.removeItem(HISTORY_KEY);
-      UI.toast("已清空搜索历史", "success");
-      renderHistory();
+      MA_UI.toast("已清空搜索历史", "MA_success");
+      MA_renderHistory();
     });
 
     // 顶部搜索提交时记录关键词
@@ -110,10 +114,10 @@
     if (form) {
       form.addEventListener("submit", function () {
         const v = document.getElementById("globalSearch").value.trim();
-        if (v) pushHistory(v);
+        if (v) MA_pushHistory(v);
       });
     }
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  document.addEventListener("DOMContentLoaded", MA_init);
 })();

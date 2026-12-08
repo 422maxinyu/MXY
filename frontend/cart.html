@@ -1,44 +1,44 @@
 <!DOCTYPE html>
 <!--
-    姓名：马欣宇
-    学号：24001010422
-    页面：购物车 cart.html
+    姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Doubao
+    页面：购物车：数量增减、结算下单
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>购物车 · 小米商城</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff6900'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial,sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/maxinyu.css">
 </head>
 <body>
   <div data-layout="header"></div>
 
-  <main class="container">
-    <section class="page-hero">
-      <nav class="breadcrumb"><a href="index.html">首页</a><span>/</span><span>购物车</span></nav>
-      <h1 class="page-title">我的购物车</h1>
-      <p class="page-desc">核对商品与数量后提交订单，未登录用户需先登录。</p>
+  <main class="MA_container">
+    <section class="MA_page-hero">
+      <nav class="MA_breadcrumb"><a href="index.html">首页</a><span>/</span><span>购物车</span></nav>
+      <h1 class="MA_page-title">我的购物车</h1>
+      <p class="MA_page-desc">核对商品与数量后提交订单，未登录用户需先登录。</p>
     </section>
 
-    <div class="cart-layout">
-      <section class="cart-panel">
-        <div class="cart-head">
+    <div class="MA_cart-layout">
+      <section class="MA_cart-panel">
+        <div class="MA_cart-head">
           <h2>商品清单</h2>
           <span id="cartMeta">加载中…</span>
         </div>
         <div id="cartRows"></div>
       </section>
 
-      <aside class="cart-summary">
+      <aside class="MA_cart-summary">
         <h3>订单摘要</h3>
-        <div class="sum-row"><span>已选商品</span><span id="sumCount">0 件</span></div>
-        <div class="sum-row"><span>商品金额</span><span id="sumPrice">¥0</span></div>
-        <div class="sum-row"><span>运费</span><span>包邮</span></div>
-        <div class="coupon-hint">已自动使用新人立减优惠券</div>
-        <div class="sum-row total"><span>应付总额</span><b id="sumTotal">¥0</b></div>
-        <button class="btn btn-primary btn-block" id="checkoutBtn" style="margin-top:14px">去结算</button>
-        <a class="btn btn-ghost btn-block" href="list.html" style="margin-top:10px">继续购物</a>
+        <div class="MA_sum-row"><span>已选商品</span><span id="sumCount">0 件</span></div>
+        <div class="MA_sum-row"><span>商品金额</span><span id="sumPrice">¥0</span></div>
+        <div class="MA_sum-row"><span>运费</span><span>包邮</span></div>
+        <div class="MA_coupon-hint">已自动使用新人立减优惠券</div>
+        <div class="MA_sum-row MA_total"><span>应付总额</span><b id="sumTotal">¥0</b></div>
+        <button class="MA_btn MA_btn-primary MA_btn-block" id="checkoutBtn" style="margin-top:14px">去结算</button>
+        <a class="MA_btn MA_btn-ghost MA_btn-block" href="list.html" style="margin-top:10px">继续购物</a>
       </aside>
     </div>
   </main>

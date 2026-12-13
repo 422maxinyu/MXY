@@ -47,12 +47,10 @@ xiaomi-mall/
 ├─ docs/
 │  ├─ 24001010422-马欣宇.sql        # 建表 + 每表 20 条数据 + RLS（可直接在 Supabase 执行）
 │  ├─ 24001010422-马欣宇-interface.md  # 接口文档（参数、请求、响应示例）
-│  ├─ 24001010422-马欣宇-prompt.md     # 提示词记录
 │  ├─ 24001010422-马欣宇-database.md   # 数据库文档（结构说明，可据此重建）
 │  ├─ 24001010422-马欣宇-三级项目报告.docx / .pdf  # 项目报告
-│  ├─ report.md              # 三级项目报告正文草稿
 │  └─ screenshots/           # 各页面真实渲染截图
-├─ maaxinyu_prompt.md        # AI 开发指令记录（时间 | 提示词全文 | 大模型）
+├─ maxinyu_prompt.md        # AI 开发指令记录（时间 | 提示词全文 | 大模型）
 ├─ ma_database.md            # 数据库变更记录（建表 / 改表 / 插入 SQL）
 ├─ start.bat                 # 双击启动本地服务器并打开首页
 ├─ agents.md                 # 项目开发约定（AGENTS.md）
@@ -180,7 +178,7 @@ ai: {
 | 仪表盘真实数据 | ECharts 三项图表全部由 `Api.getStats()` 实时聚合 |
 | 大模型接入 | AI 智能导购 + 后台 AI 商品文案生成，两种业务均记录调用信息 |
 | 资源本地化 | 图片、ECharts、SVG 图标全部本地，无 CDN、无框架 |
-| 文档 | `agents.md`、`README.md`、`docs/24001010422-马欣宇-interface.md`、`docs/24001010422-马欣宇.sql`、`docs/24001010422-马欣宇-prompt.md` |
+| 文档 | `agents.md`、`README.md`、`docs/24001010422-马欣宇-interface.md`、`docs/24001010422-马欣宇.sql`、`maxinyu_prompt.md`、`ma_database.md` |
 
 ---
 

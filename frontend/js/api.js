@@ -1,5 +1,5 @@
 /*
- * 姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Doubao
+ * 姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Trae
  * 文件：js/api.js
  */
 /**
@@ -15,7 +15,7 @@
   const SB_URL = (cfg.supabaseUrl || "").replace(/\/+$/, "");
   const SB_KEY = cfg.supabaseAnonKey || "";
   const MODE = SB_URL && SB_KEY ? "supabase" : "local";
-  const DB_KEY = "xm_mall_db_v1";
+  const DB_KEY = "xm_mall_db_v2";
   const CART_KEY = "xm_cart";
   const SESSION_KEY = "xm_session";
   const AI_LOG_KEY = "xm_ai_logs";
@@ -25,14 +25,29 @@
   function MA_clone(v) { return JSON.parse(JSON.stringify(v)); }
 
   function db() {
+    localStorage.removeItem("xm_mall_db_v1");
     let raw = localStorage.getItem(DB_KEY);
+    const seed = MA_clone(window.MA_SEED_DATA);
+    seed.MA_orders = seed.MA_orders || [];
     if (!raw) {
-      const seed = MA_clone(window.MA_SEED_DATA);
-      seed.MA_orders = seed.MA_orders || [];
       localStorage.setItem(DB_KEY, JSON.stringify(seed));
       return seed;
     }
-    try { return JSON.parse(raw); } catch (e) { localStorage.setItem(DB_KEY, JSON.stringify(window.MA_SEED_DATA)); return MA_clone(window.MA_SEED_DATA); }
+    try {
+      const cached = JSON.parse(raw);
+      let changed = false;
+      Object.keys(seed).forEach(function (key) {
+        if (!Array.isArray(cached[key])) {
+          cached[key] = MA_clone(seed[key]);
+          changed = true;
+        }
+      });
+      if (changed) MA_save(cached);
+      return cached;
+    } catch (e) {
+      localStorage.setItem(DB_KEY, JSON.stringify(seed));
+      return MA_clone(seed);
+    }
   }
   function MA_save(next) { localStorage.setItem(DB_KEY, JSON.stringify(next)); }
 

@@ -1,5 +1,5 @@
 /*
- * 姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Doubao
+ * 姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Trae
  * 文件：js/common.js
  */
 /**
@@ -45,10 +45,33 @@
     fire: '<path d="M13 3c3 4 5 6 5 10a6 6 0 1 1-12 0c0-2 1-3.5 2-5 0 2 1 3 2.5 3 0-3 .5-5 2.5-8Z"/>'
   };
 
+  /* 本地自定义图标（frontend/images/icons/ 下的 PNG 图标资源） */
+  const PNG_ICONS = {
+    search: "sousuo.png",
+    user: "people_fill.png",
+    logout: "tuichu.png",
+    service: "service_fill.png",
+    kefu: "kefu.png",
+    store: "mendian.png",
+    favorite: "shoucang.png",
+    message: "xiaoxi.png",
+    coupon: "coupons.png",
+    like: "praise_fill.png",
+    enter: "jinru.png",
+    lock: "lock_fill.png",
+    feedback: "yonghufankuibeifen.png",
+    rights: "quanyizhongxinbeifen.png"
+  };
+
   const MA_Icons = {
     get: function (name, size) {
+      const sz = size || 20;
+      if (PNG_ICONS[name]) {
+        return '<img class="ico MA_ico-img" src="' + BASE + 'images/icons/' + PNG_ICONS[name] +
+          '" width="' + sz + '" height="' + sz + '" alt="" aria-hidden="true">';
+      }
       const p = PATHS[name] || PATHS.home;
-      return '<svg class="ico" viewBox="0 0 24 24" width="' + (size || 20) + '" height="' + (size || 20) +
+      return '<svg class="ico" viewBox="0 0 24 24" width="' + sz + '" height="' + sz +
         '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
     }
   };
@@ -111,7 +134,7 @@
       '<div class="MA_footer-brand"><span class="MA_logo-mark">MI</span><div><strong>小米商城</strong><p>让每个人都能享受科技的乐趣</p></div></div>' +
       '<div class="MA_footer-cols">' +
       '<div><h4>选购</h4><a href="' + BASE + 'list.html">全部商品</a><a href="' + BASE + 'list.html?category=2">耳机专区</a><a href="' + BASE + 'list.html?category=3">智能穿戴</a></div>' +
-      '<div><h4>服务</h4><a href="' + BASE + 'about.html">帮助中心</a><a href="' + BASE + 'about.html">售后政策</a><a href="' + BASE + 'about.html">门店查询</a></div>' +
+      '<div><h4>服务</h4><a href="' + BASE + 'about.html">' + MA_Icons.get("kefu", 15) + '帮助中心</a><a href="' + BASE + 'about.html">' + MA_Icons.get("service", 15) + '售后政策</a><a href="' + BASE + 'about.html">' + MA_Icons.get("store", 15) + '门店查询</a></div>' +
       '<div><h4>关于</h4><a href="' + BASE + 'about.html">品牌故事</a><a href="' + BASE + 'register.html">注册新账号</a><a href="' + BASE + 'admin/index.html">后台管理</a><a href="' + BASE + 'profile.html">个人中心</a></div>' +
       '</div></div>' +
       '<div class="MA_footer-bottom"><div class="MA_container">© 2026 小米商城课程项目 · 马欣宇 24001010422 · 仅用于教学演示，非小米官方站点</div></div>' +

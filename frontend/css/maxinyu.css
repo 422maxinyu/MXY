@@ -1,5 +1,5 @@
 /*
- * 姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Doubao
+ * 姓名：马欣宇 | 学号：24001010422 | 时间：2026-12-08 | 大模型：Trae
  * 文件：css/maxinyu.css
  */
 /* ==========================================================================
@@ -45,6 +45,8 @@ ul { list-style: none; }
 .MA_container { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
 
 .ico { flex: none; }
+.MA_ico-img { vertical-align: -3px; object-fit: contain; }
+.MA_footer-cols a .MA_ico-img { margin-right: 5px; }
 
 /* ------------------------------ 顶部活动条 ------------------------------ */
 .MA_promo-bar {

@@ -182,18 +182,25 @@ ai: {
 
 ---
 
-## 7. 发布到 GitHub Pages
+## 7. 项目发布链接
 
-1. 将项目推送到 GitHub 仓库（建议仓库根目录即本项目根目录，`frontend/` 保持完整）。
-2. 仓库 **Settings → Pages**：Source 选 `Deploy from a branch`，Branch 选 `main`，目录 `/ (root)`，保存。
-3. 等待 1~5 分钟，访问 `https://<用户名>.github.io/<仓库名>/frontend/index.html`。
-4. 各页面在线地址（用于报告“发布图”截图）：
-   - `.../frontend/index.html`
-   - `.../frontend/list.html`
-   - `.../frontend/detail.html?id=5`
-   - `.../frontend/admin/index.html`
+- **GitHub 公开仓库**：<https://github.com/422maxinyu/MXY/tree/main/xiaomi-mall>
+- **在线演示（GitHub Pages）**：<https://422maxinyu.github.io/MXY/xiaomi-mall/frontend/index.html>
 
-> GitHub Pages 是纯静态托管，Supabase 与 AI 接口走浏览器直连，仍可正常使用；若使用 `file://` 之外的路径，请确保 `images/` 目录一并上传（区分大小写）。
+其他页面按 `.../xiaomi-mall/frontend/` 前缀拼接，例如：
+
+| 页面 | 地址 |
+| --- | --- |
+| 首页 | `.../frontend/index.html` |
+| 列表 | `.../frontend/list.html?category=2` |
+| 详情 | `.../frontend/detail.html?id=5` |
+| 搜索 | `.../frontend/search.html?kw=小米` |
+| 登录 | `.../frontend/login.html` |
+| 个人中心 | `.../frontend/profile.html` |
+| 购物车 | `.../frontend/cart.html` |
+| 后台 | `.../frontend/admin/index.html` |
+
+> 部署方式：仓库 **Settings → Pages**，Source 选 `Deploy from a branch`，Branch `main`，目录 `/ (root)`。GitHub Pages 为纯静态托管，Supabase 与 AI 接口由浏览器直连，无需服务端。
 
 ---
 
